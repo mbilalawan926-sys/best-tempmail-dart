@@ -79,7 +79,7 @@ Future<void> refuse(List<Map<String, Object?>> msgs) => reset([
       route('GET', '/messages', [listing(msgs)]),
     ]);
 
-Future<E> throwsOf<E>(Future<Object?> Function() fn) async {
+Future<E> throwsOf<E extends Object>(Future<Object?> Function() fn) async {
   try {
     await fn();
   } on E catch (e) {
