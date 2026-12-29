@@ -82,8 +82,9 @@ Future<void> refuse(List<Map<String, Object?>> msgs) => reset([
 Future<E> throwsOf<E>(Future<Object?> Function() fn) async {
   try {
     await fn();
+  } on E catch (e) {
+    return e;
   } catch (e) {
-    if (e is E) return e;
     fail('expected $E, got ${e.runtimeType}: $e');
   }
   fail('expected $E, nothing was thrown');

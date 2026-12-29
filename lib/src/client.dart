@@ -161,15 +161,15 @@ class TempMailClient {
       req.contentLength = 0;
     }
     final res = await req.close();
-    final collected = BytesBuilder(copy: false);
+    final collected = <int>[];
     await for (final chunk in res) {
-      collected.add(chunk);
+      collected.addAll(chunk);
     }
     final headers = <String, String>{};
     res.headers.forEach((name, values) {
       headers[name.toLowerCase()] = values.join(', ');
     });
-    return RawResponse(res.statusCode, collected.takeBytes(), headers);
+    return RawResponse(res.statusCode, collected, headers);
   }
 
   Future<Map<String, Object?>> _call(
