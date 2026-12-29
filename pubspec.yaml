@@ -1,0 +1,21 @@
+name: best_tempmail
+description: Disposable email inboxes for automated tests. Create a real address, wait for the signup email, and get the verification code or the link to click.
+version: 1.0.0
+homepage: https://best-tempmail.com/api
+repository: https://github.com/mbilalawan926-sys/best-tempmail-dart
+issue_tracker: https://github.com/mbilalawan926-sys/best-tempmail-dart/issues
+topics:
+  - email
+  - testing
+  - otp
+  - temp-mail
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.3
+
+dev_dependencies:
+  lints: ">=3.0.0 <7.0.0"
+  test: ^1.24.0

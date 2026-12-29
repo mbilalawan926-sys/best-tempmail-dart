@@ -1,0 +1,14 @@
+name: release
+
+# Publishes to pub.dev when a version tag is pushed. No stored token: pub.dev
+# trusts this repository once automated publishing is enabled in the package's
+# admin page (after the first version is published by hand).
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
